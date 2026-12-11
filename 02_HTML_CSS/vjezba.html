@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <!-- Meta oznake za pravilno prikazivanje hrvatskih znakova (č, ć, ž, š, đ) i prilagodbu ekranu -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vježba: Osnovni HTML5 elementi i atributi</title>
+</head>
+
+<body>
+
+    <!-- 1. ZAGLAVLJE I NAVIGACIJA (Semantičke oznake) -->
+    <header>
+        <h1>Moj prvi HTML5 web</h1>
+        <p>Ovo je praktični primjer korištenja <strong>osnovnih HTML5 oznaka</strong> i njihovih <em>atributa</em> bez
+            upotrebe CSS-a.</p>
+
+        <nav>
+            <!-- Sidrene poveznice (anchor links) koriste atribut href s oznakom # za skok na određeni id na stranici -->
+            <a href="#tekst">Tekst i liste</a> |
+            <a href="#mediji">Slike i poveznice</a> |
+            <a href="#tablica">Tablica</a> |
+            <a href="#forma">Kontakt forma</a>
+        </nav>
+    </header>
+
+    <hr> <!-- Vodoravna crta za vizualno odvajanje cjelina -->
+
+    <!-- GLAVNI SADRŽAJ STRANICE -->
+    <main>
+
+        <!-- 2. TEKST, NASLOVI I LISTE -->
+        <section id="tekst">
+            <h2>1. Oblikovanje teksta i liste</h2>
+            <p>
+                U HTML-u koristimo odlomke (<code>&lt;p&gt;</code>) za tekst. Ako želimo prelomiti red unutar istog
+                odlomka,
+                koristimo oznaku za novi red.<br>Evo nas u novom redu!
+            </p>
+
+            <h3>Neuređena lista (za stavke bez redoslijeda)</h3>
+            <ul>
+                <li>Kupiti kruh i mlijeko</li>
+                <li>Naučiti osnovne HTML oznake</li>
+                <li>Popiti kavu</li>
+            </ul>
+
+            <h3>Uređena lista (kada je redoslijed važan)</h3>
+            <ol>
+                <li>Otvori uređivač teksta (npr. VS Code)</li>
+                <li>Napiši HTML kod</li>
+                <li>Spremi datoteku s nastavkom <strong>.html</strong></li>
+                <li>Otvori datoteku u web pregledniku</li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <!-- 3. POVEZNICE (LINKOVI) I SLIKE -->
+        <section id="mediji">
+            <h2>2. Poveznice i slike</h2>
+
+            <p>
+                Vanjska poveznica koristi atribute <code>href</code> (adresa) i <code>target="_blank"</code> (otvara u
+                novoj kartici):
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"
+                    title="Službena MDN dokumentacija">
+                    Posjeti MDN HTML dokumentaciju
+                </a>.
+            </p>
+
+            <p>Primjer ugrađene slike s obaveznim atributima <code>src</code> (izvor) i <code>alt</code> (opis za čitače
+                ekrana):</p>
+
+            <!-- Koristimo javni servis za probne slike kako bi se slika odmah prikazala -->
+            <figure>
+                <img src="https://picsum.photos/400/200" alt="Nasumična fotografija prirode ili grada" width="400"
+                    height="200">
+                <figcaption>Slika 1: Primjer korištenja oznaka &lt;figure&gt;, &lt;img&gt; i &lt;figcaption&gt;.
+                </figcaption>
+            </figure>
+        </section>
+
+        <hr>
+
+        <!-- 4. TABLICE -->
+        <section id="tablica">
+            <h2>3. Tablični prikaz podataka</h2>
+            <!-- Atribut border="1" je zastario u modernom webu (danas se to radi CSS-om), ali je koristan za vježbu bez CSS-a -->
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Oznaka (Tag)</th>
+                        <th>Značenje</th>
+                        <th>Najčešći atributi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;a&gt;</code></td>
+                        <td>Poveznica (Link)</td>
+                        <td><code>href</code>, <code>target</code>, <code>title</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;img&gt;</code></td>
+                        <td>Slika</td>
+                        <td><code>src</code>, <code>alt</code>, <code>width</code>, <code>height</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;input&gt;</code></td>
+                        <td>Polje za unos u formi</td>
+                        <td><code>type</code>, <code>name</code>, <code>placeholder</code>, <code>required</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <!-- 5. OBRASCI (FORME) -->
+        <section id="forma">
+            <h2>4. Primjer kontakt forme</h2>
+            <p>Forme služe za prikupljanje podataka od korisnika. Obrati pažnju na povezanost atributa <code>for</code>
+                i <code>id</code>.</p>
+
+            <form action="#" method="post">
+                <!-- Tekstualni unos -->
+                <p>
+                    <label for="ime">Ime i prezime:</label><br>
+                    <input type="text" id="ime" name="ime" placeholder="Npr. Ivan Horvat" required>
+                </p>
+
+                <!-- Unos e-pošte -->
+                <p>
+                    <label for="email">E-mail adresa:</label><br>
+                    <input type="email" id="email" name="email" placeholder="ivan@primjer.hr" required>
+                </p>
+
+                <!-- Padajući izbornik (Select) -->
+                <p>
+                    <label for="razina">Trenutna razina znanja:</label><br>
+                    <select id="razina" name="razina">
+                        <option value="pocetnik">Tek počinjem</option>
+                        <option value="srednji">Znam osnove</option>
+                        <option value="napredni">Napredni korisnik</option>
+                    </select>
+                </p>
+
+                <!-- Radio gumbi (odabir samo jedne opcije - moraju imati isti atribut 'name') -->
+                <p>
+                    Što ti je draže?<br>
+                    <input type="radio" id="izbor_html" name="favorit" value="html" checked>
+                    <label for="izbor_html">HTML5</label><br>
+
+                    <input type="radio" id="izbor_css" name="favorit" value="css">
+                    <label for="izbor_css">CSS3</label>
+                </p>
+
+                <!-- Višelinijski tekst (Textarea) -->
+                <p>
+                    <label for="poruka">Tvoja poruka:</label><br>
+                    <textarea id="poruka" name="poruka" rows="4" cols="40"
+                        placeholder="Ovdje upiši komentar..."></textarea>
+                </p>
+
+                <!-- Potvrdni okvir (Checkbox) -->
+                <p>
+                    <input type="checkbox" id="uvjeti" name="uvjeti" required>
+                    <label for="uvjeti">Slažem se s uvjetima korištenja</label>
+                </p>
+
+                <!-- Gumbi za slanje i brisanje -->
+                <button type="submit">Pošalji obrazac</button>
+                <button type="reset">Očisti polja</button>
+            </form>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <!-- 6. PODNOŽJE STRANICE -->
+    <footer>
+        <p><small>&copy; 2026 Vježba iz HTML-a. Sva prava pridržana.</small></p>
+    </footer>
+
+</body>
+
+</html>
