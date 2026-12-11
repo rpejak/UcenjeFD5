@@ -1,115 +1,29 @@
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Učenje HTML5 jezika</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 </head>
+
 <body>
-  <header>
-    <h1>Učenje HTML5 jezika</h1>
-    <p>Osnovni vodič kroz strukturu i semantičke elemente web stranica.</p>
-    <nav aria-label="Glavna navigacija">
-      <ul>
-        <li><a href="#osnove">Osnove HTML5</a></li>
-        <li><a href="#semantika">Semantički elementi</a></li>
-        <li><a href="#tablica">Pregled elemenata</a></li>
-        <li><a href="#kontakt">Prijava na radionicu</a></li>
-      </ul>
-    </nav>
-  </header>
+    <div>
+        <ul>
+            <li title="Naj in grad">Osijek</li>
+            <li>Petrijevci</li>
+            <li>Donji Miholjac</li>
+            <li title="Moje mjesto">Valpovo</li>
+        </ul>
+    </div>
 
-  <main>
-    <section id="osnove">
-      <h2>Osnove HTML5</h2>
-      <p>
-        <strong>HTML</strong> (<abbr title="HyperText Markup Language">HTML</abbr>) definira
-        strukturu i sadržaj dokumenta na webu pomoću oznaka (tagova). HTML5 pojednostavljuje
-        deklaraciju dokumenta i uvodi jasnije elemente za organizaciju sadržaja.
-      </p>
-      <p>Svaka valjana HTML5 stranica započinje deklaracijom <code>&lt;!DOCTYPE html&gt;</code>.</p>
+<img src="slika.jpeg" alt="Moja prva slika">
 
-      <h3>Što je važno na početku</h3>
-      <ol>
-        <li>Postaviti odgovarajuće kodiranje znakova (<code>UTF-8</code>).</li>
-        <li>Definirati jasan i opisan naslov u elementu <code>&lt;title&gt;</code>.</li>
-        <li>Koristiti hijerarhiju naslova od <code>&lt;h1&gt;</code> prema nižim razinama.</li>
-        <li>Provjeriti kod W3C validatorom.</li>
-      </ol>
-    </section>
 
-    <section id="semantika">
-      <h2>Semantički elementi</h2>
-      <article>
-        <h3>Zašto koristiti semantiku</h3>
-        <p>
-          Semantički elementi poput <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
-          <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code> i
-          <code>&lt;footer&gt;</code> opisuju ulogu sadržaja, a ne samo njegov izgled.
-        </p>
-        <blockquote>
-          <p>Dobar HTML opisuje što sadržaj jest, a ne kako bi trebao izgledati.</p>
-        </blockquote>
-      </article>
-    </section>
 
-    <section id="tablica">
-      <h2>Pregled korisnih HTML5 elemenata</h2>
-      <table>
-        <caption>Osnovni elementi za učenje HTML5</caption>
-        <thead>
-          <tr>
-            <th scope="col">Element</th>
-            <th scope="col">Namjena</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>&lt;main&gt;</code></td>
-            <td>Označava glavni sadržaj dokumenta (jedan po stranici).</td>
-          </tr>
-          <tr>
-            <td><code>&lt;section&gt;</code></td>
-            <td>Grupiranje tematski povezanog sadržaja, obično s naslovom.</td>
-          </tr>
-          <tr>
-            <td><code>&lt;article&gt;</code></td>
-            <td>Samostalna cjelina poput članka, objave ili lekcije.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
 
-    <section id="kontakt">
-      <h2>Prijava na uvodnu radionicu</h2>
-      <form action="#" method="post">
-        <fieldset>
-          <legend>Podaci polaznika</legend>
-          <p>
-            <label for="ime">Ime i prezime:</label><br>
-            <input type="text" id="ime" name="ime" required>
-          </p>
-          <p>
-            <label for="email">E-pošta:</label><br>
-            <input type="email" id="email" name="email" required>
-          </p>
-          <p>
-            <label for="razina">Predznanje:</label><br>
-            <select id="razina" name="razina">
-              <option value="pocetnik">Početnik</option>
-              <option value="osnovno">Osnovno znanje</option>
-            </select>
-          </p>
-        </fieldset>
-        <p>
-          <button type="submit">Pošalji prijavu</button>
-        </p>
-      </form>
-    </section>
-  </main>
 
-  <footer>
-    <p><small>Materijal za učenje HTML5 osnova. Valjanost se može provjeriti na W3C Nu Html Checkeru.</small></p>
-  </footer>
+
 </body>
+
 </html>
