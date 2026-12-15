@@ -1,10 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=h1, initial-scale=1.0">
-    <title>Document</title>
-    <style>
         h1{
             color: red;
             background-color: #85ced1;
@@ -13,11 +6,17 @@
             padding: 2rem;
             border-bottom: 5px solid blue;
         }
-    </style>
-</head>
-<body>
-    <h1>
-        Edunova
-    </h1>
-</body>
-</html>
+
+        div{
+            color: blueviolet;
+        }
+
+        p{
+            color: blue;
+        }
+        .bitno{background-color: yellow;
+        }
+
+        #k1{
+            font-size: 2rem;
+        }
