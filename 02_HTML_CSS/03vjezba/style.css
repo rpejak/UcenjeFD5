@@ -15,14 +15,17 @@ div#sadrzaj{
        font-size: 2rem;
 }
 
-
-
-
-
-
-
-
-
 u{
        color: red;
+}
+
+
+code{
+       font-weight: bold;
+       font-size: 1.7rem;
+}
+
+
+pre{
+       color: green;
 }
