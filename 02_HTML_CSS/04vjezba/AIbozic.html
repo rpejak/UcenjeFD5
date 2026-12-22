@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Čarobni Božić – CSS Grid</title>
+  <link rel="stylesheet" href="AIbozic.css">
+
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="logo">🎄 Čarobni Božić</div>
+      <nav class="site-nav">
+        <a href="#tradicija">Tradicija</a>
+        <a href="#zelje">Želje</a>
+        <a href="#dodaj">Dodaj čestitku</a>
+      </nav>
+      <button class="btn-lights" id="toggle-lights">✨ Upali lampice</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1>Sretan Božić i čarobni blagdani!</h1>
+        <p>
+          Ova stranica izrađena je pomoću <strong>CSS Grida</strong> – od glavne
+          strukture stranice do responzivnih kartica i asimetrične galerije želja.
+        </p>
+      </div>
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box"><span id="days">00</span><small>Dana</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Sati</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Sek</small></div>
+      </div>
+    </section>
+
+    <!-- GLAVNI SADRŽAJ -->
+    <main class="main-content" id="tradicija">
+      <h2 class="section-title">Blagdanski ugođaj</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="icon">🎄</div>
+          <h3>Božićno drvce</h3>
+          <p>Ukrašavanje bora kuglicama, lampicama i zvijezdom na vrhu okuplja cijelu obitelj.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🍪</div>
+          <h3>Kolači i mirisi</h3>
+          <p>Vanilin kiflice, medenjaci i fritule s cimetom stvaraju nezaboravnu toplinu doma.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎁</div>
+          <h3>Darivanje</h3>
+          <p>Najljepši dar je vrijeme provedeno s najmilijima, uz osmijeh i dobru riječ.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎶</div>
+          <h3>Božićne pjesme</h3>
+          <p>Tiha noć i radosni zvuci zvončića prate nas kroz cijelo blagdansko razdoblje.</p>
+        </article>
+      </div>
+    </main>
+
+    <!-- BOČNA TRAKA S OBRASCEM -->
+    <aside class="sidebar" id="dodaj">
+      <h2 class="section-title">Napiši čestitku</h2>
+      <form id="wish-form">
+        <input type="text" id="author" placeholder="Tvoje ime" required />
+        <textarea id="message" rows="4" placeholder="Tvoja božićna želja..." required></textarea>
+        <button type="submit">Dodaj u grid 🎁</button>
+      </form>
+    </aside>
+
+    <!-- ASIMETRIČNA GALERIJA ŽELJA -->
+    <section class="gallery-section" id="zelje">
+      <h2 class="section-title">Zid blagdanskih želja</h2>
+      <div class="bento-grid" id="wish-grid">
+        <div class="wish-card span-2">
+          <p>"Neka vam ovaj Božić donese mir u srce, radost u dom i puno zdravlja u novoj godini!"</p>
+          <span class="wish-author">— Obitelj Horvat</span>
+        </div>
+        <div class="wish-card tall">
+          <p>"Puno snijega na sanjkalištu, toplog kakaa i najljepših poklona ispod bora svima!"</p>
+          <span class="wish-author">— Mali Luka</span>
+        </div>
+        <div class="wish-card">
+          <p>"Ugodni blagdani i vesela nova godina!"</p>
+          <span class="wish-author">— Ana</span>
+        </div>
+        <div class="wish-card">
+          <p>"Neka miris cimeta i smijeh ispune svaki kutak vašeg doma."</p>
+          <span class="wish-author">— Marko</span>
+        </div>
+        <div class="wish-card span-2">
+          <p>"Želim svima puno lijepih trenutaka za blagdanskim stolom i uspješnu 2027. godinu."</p>
+          <span class="wish-author">— Ivana</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>Izrađeno uz pomoć HTML5, CSS Grid i malo božićne čarolije ✨</p>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Odbrojavanje do Božića
+    function updateCountdown() {
+      const now = new Date();
+      let christmas = new Date(now.getFullYear(), 11, 25);
+      if (now > christmas) {
+        christmas = new Date(now.getFullYear() + 1, 11, 25);
+      }
+      const diff = christmas - now;
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 2. Paljenje/gašenje lampica
+    const lightsBtn = document.getElementById('toggle-lights');
+    lightsBtn.addEventListener('click', () => {
+      document.body.classList.toggle('lights-on');
+      lightsBtn.textContent = document.body.classList.contains('lights-on')
+        ? '💡 Ugasi lampice'
+        : '✨ Upali lampice';
+    });
+
+    // 3. Dinamičko dodavanje čestitke u CSS Grid
+    document.getElementById('wish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const author = document.getElementById('author').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!author || !message) return;
+
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.innerHTML = `<p>"${message}"</p><span class="wish-author">— ${author}</span>`;
+
+      document.getElementById('wish-grid').prepend(card);
+      e.target.reset();
+    });
+
+    // 4. Snijeg na Canvasu
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 60; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        speed: Math.random() * 1.2 + 0.4
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.speed;
+        if (f.y > canvas.height) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+      }
+      ctx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>

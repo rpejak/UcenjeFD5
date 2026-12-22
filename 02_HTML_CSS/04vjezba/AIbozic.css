@@ -1,0 +1,330 @@
+/* Osnovni stilovi i reset */
+    :root {
+      --bg-dark: #0b192c;
+      --bg-card: #12263f;
+      --red: #c0392b;
+      --green: #1e8449;
+      --gold: #f1c40f;
+      --text: #f8f9fa;
+      --muted: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #162e4d 0%, var(--bg-dark) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animacija snijega */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* === GLAVNI CSS GRID RASPORED === */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      grid-template-areas:
+        "header header"
+        "hero   hero"
+        "main   aside"
+        "gallery gallery"
+        "footer footer";
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .site-header {
+      grid-area: header;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(18, 38, 63, 0.85);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(241, 196, 15, 0.3);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    .site-nav {
+      display: grid;
+      grid-auto-flow: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .site-nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn-lights {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero sekcija */
+    .hero {
+      grid-area: hero;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      background: linear-gradient(135deg, rgba(192, 57, 43, 0.85), rgba(30, 132, 73, 0.85));
+      padding: 3rem 2.5rem;
+      border-radius: var(--radius);
+      text-align: left;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #f1f5f9;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    /* Odbrojavanje (nested CSS Grid) */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .time-box {
+      background: rgba(11, 25, 44, 0.65);
+      padding: 1rem 0.5rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    .time-box small {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Glavni sadržaj – auto-fit kartice */
+    .main-content {
+      grid-area: main;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Bočna traka (Aside) */
+    .sidebar {
+      grid-area: aside;
+      background: var(--bg-card);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(241, 196, 15, 0.2);
+      display: grid;
+      align-content: start;
+      gap: 1rem;
+    }
+
+    .sidebar form {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .sidebar input,
+    .sidebar textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .sidebar button {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .sidebar button:hover {
+      background: #a93226;
+    }
+
+    /* Asimetrična galerija želja */
+    .gallery-section {
+      grid-area: gallery;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(120px, auto);
+      gap: 1rem;
+    }
+
+    .wish-card {
+      background: linear-gradient(145deg, #163050, #0f2238);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--gold);
+      display: grid;
+      align-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .wish-card.span-2 {
+      grid-column: span 2;
+      background: linear-gradient(145deg, #2b1d2e, #1a243b);
+      border-left-color: var(--red);
+    }
+
+    .wish-card.tall {
+      grid-row: span 2;
+      border-left-color: var(--green);
+    }
+
+    .wish-author {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      grid-area: footer;
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Lampice efekt kad su upaljene */
+    body.lights-on .card,
+    body.lights-on .wish-card {
+      box-shadow: 0 0 15px rgba(241, 196, 15, 0.25);
+    }
+
+    /* Responzivnost za tablete i mobitele */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "hero"
+          "main"
+          "aside"
+          "gallery"
+          "footer";
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wish-card.span-2,
+      .wish-card.tall {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+    }
