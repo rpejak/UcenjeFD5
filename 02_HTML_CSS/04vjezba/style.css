@@ -1,0 +1,86 @@
+body{
+    background-color: antiquewhite;
+}
+
+.desno{
+    float: left
+}
+
+.clear{
+    clear: both;
+}
+
+#izbornik{
+    display: flex;
+    list-style-type: none;
+    gap: 20px;
+}
+
+#izbornik > li{
+    /* border: 1px solid blue; */
+    padding: 20px;
+}
+
+#izbornik > li > a{
+    text-decoration: none;
+    color: black;
+    font-family: sans-serif;
+    padding-bottom: 10px;
+}
+
+#izbornik > li > a:hover{
+    border-bottom: 4px solid orange;
+}
+
+/* AI CSS za primjer float */
+
+ .okvir {
+      width: 520px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      overflow: hidden; /* zadržava visinu float elementa unutar okvira */
+    }
+
+    .slika {
+      float: left; /* ili right */
+      width: 140px;
+      height: 100px;
+      margin: 0 14px 8px 0;
+      object-fit: cover;
+    }
+
+    .ispod {
+      clear: both; /* počinje ispod float-ane slike */
+    }
+
+
+    /* AI PRIMJER ZA FLEX */
+
+     .kartica {
+      display: flex;          /* aktivira Flexbox */
+      align-items: center;    /* vertikalno centrira djecu */
+      gap: 16px;              /* razmak između slike i teksta */
+      max-width: 600px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .slika {
+      flex: 0 0 140px;        /* fiksna širina bez skupljanja */
+      height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .sadrzaj {
+      flex: 1;                /* zauzima preostali prostor */
+    }
+
+    .sadrzaj h3 {
+      margin: 0 0 6px;
+    }
+
+    .sadrzaj p {
+      margin: 0;
+    }

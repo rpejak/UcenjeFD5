@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+    
+Najstariji način: floot
+
+-->
+
+<H1>
+    RUČNI FLOAT
+</H1>
+
+
+<div class="desno">
+    Ovaj tekt je lijevo
+</div>
+
+<div>
+    Ovaj tekst je desno od lijevog teksta
+</div>
+
+<div class="clear"></div>
+
+<div>
+    Ovaj tekst je ispod gornja dva teksta
+</div>
+
+<hr>
+
+<!--
+jednodimenzinalno pozicionirane
+-->
+
+<H1>
+    RUČNI FLEX
+</H1>
+
+<ul id="izbornik">
+    <li>
+        <a href="">
+            Početna
+        </a>
+    </li>
+    <li>
+        <a href="">
+            Početna
+        </a>
+    </li>
+    <li>
+        <a href="">
+            Kontakt
+        </a>
+    </li>
+</ul>
+   
+
+
+
+<hr>
+
+<!-- AI PRIMJER ZA FLOAT -->
+
+<H1>
+    AI FLOAT
+</H1>
+
+ <div class="okvir">
+    <img src="slika.jpg" alt="Opis slike" class="slika">
+    <p>
+      Tekst automatski teče pored slike jer ima <code>float: left</code>.
+      Marginom odvajamo sliku da se tekst ne lijepi uz rub.
+    </p>
+    <p class="ispod">Ovaj red je spušten ispod slike pomoću <code>clear: both</code>.</p>
+  </div>
+
+  <hr>
+
+  <!-- AI primjer za flex-->
+
+  <H1>
+    AI FLEX
+  </H1>
+
+<div class="kartica">
+    <img src="slika.jpg" alt="Opis slike" class="slika">
+    <div class="sadrzaj">
+      <h3>Naslov članka</h3>
+      <p>
+        S <code>display: flex</code> ne treba ti <code>clear: both</code> ni
+        <code>overflow: hidden</code> – roditelj automatski prati sadržaj.
+      </p>
+
+</body>
+</html>
